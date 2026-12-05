@@ -4,6 +4,8 @@ A small RAG assistant that answers **factual** questions about selected mutual f
 
 > Facts-only. No investment advice.
 
+**Live app:** https://mf-faq-assistant.streamlit.app
+
 ## Scope
 
 | | |
