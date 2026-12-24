@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install "google-play-scraper>=1.2.7"
-      - run: python milestone2/scripts/fetch_reviews.py --weeks 12 --max 3000
+      - run: python milestone2/scripts/fetch_reviews.py --weeks 12 --max 12000
       - name: Commit updated CSV
         run: |
           git config user.name "github-actions[bot]"

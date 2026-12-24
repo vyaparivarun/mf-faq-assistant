@@ -19,7 +19,7 @@ from pulse.playstore import fetch, to_csv  # noqa: E402
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--weeks", type=int, default=12)
-    ap.add_argument("--max", type=int, default=3000)
+    ap.add_argument("--max", type=int, default=12000)
     args = ap.parse_args()
     rows = fetch(args.weeks, args.max)
     out = ROOT / "data" / "reviews.csv"
