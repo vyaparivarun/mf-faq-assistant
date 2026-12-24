@@ -12,7 +12,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 
 from . import llm
-from .config import MAX_THEMES, N_QUOTES, TOP_THEMES
+from .config import LLM_LABEL_CAP, MAX_THEMES, N_QUOTES, TOP_THEMES
 from .reviews import Review
 
 OFFLINE_THEMES: dict[str, str] = {
@@ -55,7 +55,8 @@ class Insights:
     themes: list[Theme]            # all themes (<=5), sorted by size
     top_themes: list[Theme]        # top 3
     quotes: list[Quote]            # 3 real quotes
-    n_reviews: int
+    n_reviews: int                 # reviews in the window
+    n_labelled: int                # reviews actually labelled (all, or a random sample in Gemini mode)
     period: tuple[str, str]
     mode: str                      # "gemini" or "offline"
 
@@ -95,8 +96,9 @@ def _llm_labels(reviews: list[Review]) -> tuple[list[tuple[str, str]], dict[str,
     themes = [(t["name"].strip(), t.get("description", "").strip()) for t in found["themes"][:MAX_THEMES]]
     menu = "\n".join(f"{i}. {n}: {d}" for i, (n, d) in enumerate(themes, 1))
     labels: dict[str, str] = {}
-    for start in range(0, len(reviews), 120):
-        batch = reviews[start:start + 120]
+    pool = reviews if len(reviews) <= LLM_LABEL_CAP else rnd.sample(reviews, LLM_LABEL_CAP)
+    for start in range(0, len(pool), 120):
+        batch = pool[start:start + 120]
         body = "\n".join(f"{r.id}: {r.text[:300]}" for r in batch)
         out = llm.ask_json(_LABEL_SYS, f"THEMES:\n{menu}\n\nREVIEWS:\n{body}", temperature=0)
         if not out:
@@ -108,7 +110,7 @@ def _llm_labels(reviews: list[Review]) -> tuple[list[tuple[str, str]], dict[str,
                 continue
             if 1 <= n <= len(themes):
                 labels[rid] = themes[n - 1][0]
-    return themes, labels
+    return themes, labels, len(pool)
 
 
 # ------------------------------------------------------------------- quotes
@@ -137,11 +139,12 @@ def analyse(reviews: list[Review], use_llm: bool = True) -> Insights:
     mode = "offline"
     result = _llm_labels(reviews) if (use_llm and llm.available()) else None
     if result:
-        theme_defs, labels = result
+        theme_defs, labels, n_labelled = result
         mode = "gemini"
     else:
         theme_defs = [(n, "") for n in OFFLINE_THEMES]
         labels = _offline_labels(reviews)
+        n_labelled = len(reviews)
 
     themes = {n: Theme(n, d) for n, d in theme_defs}
     for rid, name in labels.items():
@@ -157,6 +160,7 @@ def analyse(reviews: list[Review], use_llm: bool = True) -> Insights:
         top_themes=ranked[:TOP_THEMES],
         quotes=_pick_quotes(ranked[:TOP_THEMES], by_id),
         n_reviews=len(reviews),
+        n_labelled=n_labelled,
         period=(dates[0].isoformat(), dates[-1].isoformat()) if dates else ("", ""),
         mode=mode,
     )

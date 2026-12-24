@@ -5,13 +5,13 @@ import re
 from collections import Counter
 from dataclasses import dataclass
 
-from .config import FEE_KB
+from .config import COMPLAINT_MAX_RATING, FEE_KB
 from .reviews import Review
 
 # Specific fee types users mention. Order matters only for ties.
 FEE_PATTERNS: dict[str, str] = {
     "dp_charges": r"\bdp\b|\bd\.p\.?\b|depository|demat charge|sell(ing)? charge|charges? (on|for|while|when) sell",
-    "brokerage": r"brokerage|\b20 ?(rs|rupees|₹)? ?(per|/) ?order|commission on (stock|share|trade)",
+    "brokerage": r"brokerage|hidden charges?|contract note|charges? (are|is) not (shown|displayed|visible)|\b20 ?(rs|rupees|₹)? ?(per|/) ?order|commission on (stock|share|trade)",
     "statutory_charges": r"\bstt\b|stamp duty|transaction charges?|exchange charges?|turnover (fee|charge)",
     "mtf_interest": r"\bmtf\b|margin trad|interest (rate|charged|on)",
     "auto_square_off": r"square[ -]?off|squared off",
@@ -61,6 +61,8 @@ def detect_fee_signals(reviews: list[Review]) -> FeeSignal:
     examples: dict[str, list[Review]] = {}
     generic = 0
     for r in reviews:
+        if r.rating > COMPLAINT_MAX_RATING:  # praise like "brokerage is low" is not confusion
+            continue
         t = r.text.lower()
         hit = False
         for fid, rx in FEE_PATTERNS.items():

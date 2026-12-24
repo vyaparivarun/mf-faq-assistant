@@ -55,8 +55,16 @@ def identify_fee_issue(signal: FeeSignal, n_reviews: int, use_llm: bool = True) 
     else:
         low = [r for r in examples if r.rating <= 3] or examples
         ex = max(low, key=lambda r: (r.thumbs_up, -abs(len(r.text) - 160)))
-        confusion = (f"{len(examples)} reviews mention {card.name.lower()}, mostly in low ratings, describing "
-                     "the charge as unexpected or unclear when it appeared on their trades.")
+        texts = [r.text.lower() for r in examples]
+        hidden = sum(bool(re.search(r"hidden|not (clearly )?(shown|displayed|visible)|contract note|deduct|"
+                                    r"extra|without (telling|showing)|scam|loot", t)) for t in texts)
+        high = sum(bool(re.search(r"high|expensive|costly|too much|excessive|zyada|jyada", t)) for t in texts)
+        rivals = sum(bool(re.search(r"zerodha|upstox|angel|dhan|other (apps|brokers|platforms)", t)) for t in texts)
+        confusion = (f"{len(examples)} low-rated reviews (1-3★) mention {card.name.lower()}: {high} call the "
+                     f"charges too high and {hidden} say deductions were hidden or not shown clearly, so users "
+                     "appear to read every deduction on a trade as 'brokerage'.")
+        if rivals:
+            confusion += f" {rivals} compare Groww's charges with other brokers."
     return FeeIssue(card.id, card.name, len(examples), round(100 * len(examples) / max(n_reviews, 1), 1),
                     confusion, _clean_quote(ex.text, 160), ex.rating)
 
@@ -115,12 +123,13 @@ def build_pulse(ins: Insights, fee: FeeIssue | None, reviews: list[Review], use_
     week_ending = ins.period[1]
     lines = [
         f"## {PRODUCT} Weekly Product Pulse - week ending {week_ending}",
-        f"_Source: {ins.n_reviews} Google Play reviews, {ins.period[0]} to {ins.period[1]}_",
+        f"_Source: {ins.n_reviews} Google Play reviews, {ins.period[0]} to {ins.period[1]}"
+        + (f" (themes from a random sample of {ins.n_labelled})_" if ins.n_labelled < ins.n_reviews else "_"),
         "",
         "**Top themes**",
     ]
     for i, (t, s) in enumerate(zip(top, summaries), 1):
-        pct = round(100 * t.count / max(ins.n_reviews, 1))
+        pct = round(100 * t.count / max(ins.n_labelled, 1))
         lines.append(f"{i}. **{t.name}** ({t.count} reviews, {pct}%, {t.avg_rating}★)" + (f": {s.strip()}" if s.strip() else ""))
     lines += ["", "**What users are saying**"]
     for q in ins.quotes:
@@ -167,6 +176,6 @@ def build_fee_explainer(fee: FeeIssue, use_llm: bool = True) -> FeeExplainer:
         out = llm.ask_json(_FEE_EXPLAIN_SYS,
                            f"FEE: {card.name}\nUSER CONFUSION: {fee.confusion}\nFACTS:\n{facts}", temperature=0)
     bullets = [b.strip() for b in (out or {}).get("bullets", []) if b.strip()] or card.facts
-    title = (out or {}).get("title") or f"Understanding {card.name} on {PRODUCT}"
+    title = (out or {}).get("title") or f"{card.name} on {PRODUCT}, explained"
     checked = date.fromisoformat(card.checked).strftime("%d %b %Y")
     return FeeExplainer(title.strip(), bullets[:FEE_MAX_BULLETS], card.sources[:2], checked)

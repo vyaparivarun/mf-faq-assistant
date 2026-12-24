@@ -19,6 +19,8 @@ TOP_THEMES = 3
 N_QUOTES = 3
 PULSE_MAX_WORDS = 250
 FEE_MAX_BULLETS = 6
+LLM_LABEL_CAP = 900   # Gemini labels a random sample this size (free-tier rate limits)
+COMPLAINT_MAX_RATING = 3  # fee confusion is counted in reviews rated 1-3 stars
 
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 FALLBACK_MODELS = ["gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-2.5-flash"]

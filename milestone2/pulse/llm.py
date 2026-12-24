@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from typing import Any
 
 from .config import FALLBACK_MODELS, GEMINI_MODEL, secret
@@ -29,22 +30,19 @@ def ask_json(system: str, prompt: str, temperature: float = 0.2) -> Any | None:
     from google.genai import types
 
     client = _client()
+    config = types.GenerateContentConfig(system_instruction=system, temperature=temperature,
+                                         response_mime_type="application/json")
     for model in _models():
-        try:
-            resp = client.models.generate_content(
-                model=model,
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    system_instruction=system, temperature=temperature,
-                    response_mime_type="application/json",
-                ),
-            )
-            text = resp.text or ""
-            text = re.sub(r"^```(?:json)?|```$", "", text.strip()).strip()
-            return json.loads(text)
-        except Exception as e:  # model missing, quota, bad JSON -> try next
-            last_error = e  # noqa: F841
-            continue
+        for attempt in range(3):
+            try:
+                resp = client.models.generate_content(model=model, contents=prompt, config=config)
+                text = re.sub(r"^```(?:json)?|```$", "", (resp.text or "").strip()).strip()
+                return json.loads(text)
+            except Exception as e:  # rate limit -> wait and retry; model missing / bad JSON -> next model
+                if ("429" in str(e) or "RESOURCE_EXHAUSTED" in str(e)) and attempt < 2:
+                    time.sleep(10 * (attempt + 1))
+                    continue
+                break
     return None
 
 

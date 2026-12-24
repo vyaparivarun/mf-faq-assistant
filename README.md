@@ -6,6 +6,9 @@ A small RAG assistant that answers **factual** questions about selected mutual f
 
 **Live app:** https://mf-faq-assistant.streamlit.app
 
+> **Milestone 2 (Groww Review Pulse)** is the second page of the same app,
+> https://mf-faq-assistant.streamlit.app/Groww_Review_Pulse. Its code and README are in [`milestone2/`](milestone2/README.md).
+
 ## Scope
 
 | | |
