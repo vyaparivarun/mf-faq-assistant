@@ -1,0 +1,34 @@
+name: Fetch Groww Play Store reviews (Milestone 2)
+
+# Refreshes milestone2/data/reviews.csv with the last 12 weeks of public reviews.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "milestone2/scripts/fetch_reviews.py"
+      - "milestone2/pulse/playstore.py"
+      - ".github/workflows/fetch_reviews.yml"
+  schedule:
+    - cron: "30 3 * * 1"
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "google-play-scraper>=1.2.7"
+      - run: python milestone2/scripts/fetch_reviews.py --weeks 12 --max 3000
+      - name: Commit updated CSV
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add milestone2/data/reviews.csv
+          git diff --cached --quiet || git commit -m "Refresh Groww Play Store reviews (last 12 weeks)"
+          git pull --rebase
+          git push
