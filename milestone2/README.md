@@ -44,7 +44,7 @@ data/reviews.csv (last 8–12 weeks of public Play Store reviews, PII masked)
 - **In the app:** tab **④ Approve & log (MCP)**. You see the proposed tool calls, the exact JSON record and the email draft. The **Approve & run** button stays disabled until you tick *"I have reviewed…"*. **Reject** runs nothing. Every decision is written to an audit log.
 - **In code:** `pulse/actions.py → execute(call, approved)` returns *"Blocked: this action needs human approval"* unless `approved=True`. This is unit-tested in `tests/test_pipeline.py`.
 - **CLI:** `scripts/run_pipeline.py` asks `Approve these actions? [y/N]` in the terminal before doing anything. Answering `n` prints "Blocked" for both actions.
-- **Real MCP run (24 Dec 2026):** after the human approved, the two tool calls ran through the **Google Docs MCP server** (`update_doc` appended the entry to the *Groww Weekly Product Pulse - Log* Google Doc) and the **Gmail MCP server** (`create_draft` created the draft). Both are in vyaparivarun@gmail.com. See `docs/doc_entry.md` and `docs/email_draft.md`.
+- **Real MCP run (24–25 Dec 2026):** after the human approved, the two tool calls ran through the **Google Docs MCP server** (`update_doc` appended the entry to the *Groww Weekly Product Pulse - Log* Google Doc) and the **Gmail MCP server** (`create_draft` created the draft). Both are in vyaparivarun@gmail.com. See `docs/doc_entry.md` and `docs/email_draft.md`.
 
 The doc record has exactly the fields the brief asks for: `date, top_themes, weekly_pulse, identified_fee_issue, explanation_bullets, source_links`. The email subject is `Weekly Product Pulse + Customer Clarification — Groww, week ending <date>` and the body contains the pulse and the fee snippet. It is a draft only and is never sent.
 

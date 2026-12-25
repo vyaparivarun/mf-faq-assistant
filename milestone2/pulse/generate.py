@@ -87,6 +87,24 @@ _OFFLINE_ACTIONS = {
 }
 
 
+def _offline_summary(theme, by_id: dict[str, Review]) -> str:
+    """One-line summary from what the theme's reviews actually say (most frequent matched terms)."""
+    from collections import Counter
+
+    from .themes import OFFLINE_THEMES
+
+    rx = OFFLINE_THEMES.get(theme.name)
+    if not rx:
+        return ""
+    terms: Counter = Counter()
+    for i in theme.review_ids:
+        if i in by_id:
+            terms.update({m.group(0).lower().strip() for m in re.finditer(rx, by_id[i].text.lower())})
+    top = [t for t, _ in terms.most_common(4)]
+    tone = "mostly praise" if theme.avg_rating >= 4 else "mostly complaints" if theme.avg_rating < 3 else "mixed"
+    return f"{tone}; users most often mention " + ", ".join(f"'{t}'" for t in top) + "." if top else tone + "."
+
+
 @dataclass
 class Pulse:
     markdown: str
@@ -110,12 +128,13 @@ def build_pulse(ins: Insights, fee: FeeIssue | None, reviews: list[Review], use_
     if out and len(out.get("theme_summaries", [])) >= len(top) and len(out.get("actions", [])) >= 3:
         summaries, observation, actions = out["theme_summaries"], out["key_observation"], out["actions"][:3]
     else:
-        summaries = ["" for _ in top]
+        summaries = [_offline_summary(t, by_id) for t in top]
         worst = min(top, key=lambda t: t.avg_rating) if top else None
         observation = (f"'{worst.name}' carries the lowest average rating ({worst.avg_rating}★) among top themes."
                        if worst else "")
         if fee:
-            observation += f" {fee.fee_name} is the most-mentioned specific fee ({fee.mentions} reviews)."
+            observation += (f" {fee.fee_name} is the most-mentioned fee in low ratings ({fee.mentions} reviews);"
+                            " users read every deduction on a trade as brokerage.")
         actions = [_OFFLINE_ACTIONS.get(t.name, f"Investigate root causes behind '{t.name}'.") for t in top][:3]
         while len(actions) < 3:
             actions.append("Track these themes week over week to confirm whether fixes reduce mentions.")

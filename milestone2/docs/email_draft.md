@@ -1,7 +1,7 @@
 # Email draft (created, not sent)
 
-Created after approval in Gmail (vyaparivarun@gmail.com) via the Gmail MCP server (`create_draft`) on 24 Dec 2026.
-Draft id: `r-1992795805186002546`. It sits in **Drafts** and was never sent.
+Created after human approval in Gmail (vyaparivarun@gmail.com) via the Gmail MCP server (`create_draft`) on 25 Dec 2026.
+Draft id: `r8531688161586825259`. It sits in **Drafts** and was never sent.
 
 ```text
 Subject: Weekly Product Pulse + Customer Clarification — Groww, week ending 2026-12-23
@@ -15,16 +15,16 @@ Groww Weekly Product Pulse - week ending 2026-12-23
 Source: 2969 Google Play reviews, 2026-10-01 to 2026-12-23
 
 Top themes
-1. Ease of use & features (850 reviews, 29%, 4.64★)
-2. App bugs, glitches & performance (330 reviews, 11%, 2.31★)
-3. Charges, fees & deductions (223 reviews, 8%, 2.67★)
+1. Ease of use & features (850 reviews, 29%, 4.64★): mostly praise; users most often mention 'easy', 'good app', 'best app', 'simple'.
+2. App bugs, glitches & performance (330 reviews, 11%, 2.31★): mostly complaints; users most often mention 'update', 'hang', 'lag', 'slow'.
+3. Charges, fees & deductions (223 reviews, 8%, 2.67★): mostly complaints; users most often mention 'charge', 'brokerage', 'fee', 'interest'.
 
 What users are saying
-> "Groww is undoubtedly a great app with an excellent user experience. However, the F&O lot purchase limit is a major drawback, as it restricts traders' …" (4★, Ease of use & features)
-> "Your application provides a very poor trading experience. The app frequently freezes or stops working during live market hours, especially when I …" (1★, App bugs, glitches & performance)
-> "This is one of the worst trading apps I have used. Whenever I sell stocks, the per-order charges and other deductions are not clearly displayed. …" (3★, Charges, fees & deductions)
+> "Groww is undoubtedly a great app with an excellent user experience. However, the F&O lot purchase limit is a …" (4★, Ease of use & features)
+> "Your application provides a very poor trading experience. The app frequently freezes or stops working during …" (1★, App bugs, glitches & performance)
+> "This is one of the worst trading apps I have used. Whenever I sell stocks, the per-order charges and other …" (3★, Charges, fees & deductions)
 
-Key observation: 'App bugs, glitches & performance' carries the lowest average rating (2.31★) among top themes. Brokerage and the other charges deducted on a stock trade is the most-mentioned specific fee (52 reviews).
+Key observation: 'App bugs, glitches & performance' carries the lowest average rating (2.31★) among top themes. Brokerage and the other charges deducted on a stock trade is the most-mentioned fee in low ratings (52 reviews); users read every deduction on a trade as brokerage.
 
 Action ideas
 1. Protect the simple core flows when adding new features; run usability checks on changes.

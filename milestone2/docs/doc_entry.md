@@ -1,7 +1,8 @@
 # Notes/Doc snippet: appended entry
 
-Appended after approval to the Google Doc **Groww Weekly Product Pulse - Log** (owner: vyaparivarun@gmail.com)
-via the Google Docs MCP server (`update_doc` → `insertText` at end of document) on 24 Dec 2026.
+Appended after human approval to the Google Doc **Groww Weekly Product Pulse - Log** (owner: vyaparivarun@gmail.com)
+via the Google Docs MCP server (`update_doc` → `insertText` at end of document). The doc is an append-only log;
+this is the latest (final) entry, added 25 Dec 2026.
 
 Doc: https://docs.google.com/document/d/1JAH6dnTyNmoCZ-ukUHsolc9IpjIelMXZNW2QI8duWD0/edit
 
@@ -9,9 +10,9 @@ Fields: `date, top_themes, weekly_pulse, identified_fee_issue, explanation_bulle
 
 ```text
 ────────────────────────────
-ENTRY — 2026-12-24 (approved by Varun; appended via Google Docs MCP)
+ENTRY — 2026-12-25 v2, final (approved by Varun; appended via Google Docs MCP)
 
-date: 2026-12-24
+date: 2026-12-25
 top_themes: Ease of use & features | App bugs, glitches & performance | Charges, fees & deductions
 identified_fee_issue: Brokerage and the other charges deducted on a stock trade: 52 low-rated reviews (1-3★) mention brokerage and the other charges deducted on a stock trade: 28 call the charges too high and 14 say deductions were hidden or not shown clearly, so users appear to read every deduction on a trade as 'brokerage'. 5 compare Groww's charges with other brokers.
 
@@ -20,16 +21,16 @@ Groww Weekly Product Pulse - week ending 2026-12-23
 Source: 2969 Google Play reviews, 2026-10-01 to 2026-12-23
 
 Top themes
-1. Ease of use & features (850 reviews, 29%, 4.64★)
-2. App bugs, glitches & performance (330 reviews, 11%, 2.31★)
-3. Charges, fees & deductions (223 reviews, 8%, 2.67★)
+1. Ease of use & features (850 reviews, 29%, 4.64★): mostly praise; users most often mention 'easy', 'good app', 'best app', 'simple'.
+2. App bugs, glitches & performance (330 reviews, 11%, 2.31★): mostly complaints; users most often mention 'update', 'hang', 'lag', 'slow'.
+3. Charges, fees & deductions (223 reviews, 8%, 2.67★): mostly complaints; users most often mention 'charge', 'brokerage', 'fee', 'interest'.
 
 What users are saying
-> "Groww is undoubtedly a great app with an excellent user experience. However, the F&O lot purchase limit is a major drawback, as it restricts traders' …" (4★, Ease of use & features)
-> "Your application provides a very poor trading experience. The app frequently freezes or stops working during live market hours, especially when I …" (1★, App bugs, glitches & performance)
-> "This is one of the worst trading apps I have used. Whenever I sell stocks, the per-order charges and other deductions are not clearly displayed. …" (3★, Charges, fees & deductions)
+> "Groww is undoubtedly a great app with an excellent user experience. However, the F&O lot purchase limit is a …" (4★, Ease of use & features)
+> "Your application provides a very poor trading experience. The app frequently freezes or stops working during …" (1★, App bugs, glitches & performance)
+> "This is one of the worst trading apps I have used. Whenever I sell stocks, the per-order charges and other …" (3★, Charges, fees & deductions)
 
-Key observation: 'App bugs, glitches & performance' carries the lowest average rating (2.31★) among top themes. Brokerage and the other charges deducted on a stock trade is the most-mentioned specific fee (52 reviews).
+Key observation: 'App bugs, glitches & performance' carries the lowest average rating (2.31★) among top themes. Brokerage and the other charges deducted on a stock trade is the most-mentioned fee in low ratings (52 reviews); users read every deduction on a trade as brokerage.
 
 Action ideas
 1. Protect the simple core flows when adding new features; run usability checks on changes.
